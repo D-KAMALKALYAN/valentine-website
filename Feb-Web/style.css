@@ -1,0 +1,717 @@
+/* === FOUNDATION === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rose-blush: #FFB3BA;
+    --rose-deep: #FF6B9D;
+    --rose-whisper: #FFE5E9;
+    --rose-gold: #FFCCCB;
+    --lavender-dream: #E0BBE4;
+    --lavender-dusk: #D4A5D8;
+    --peach-soft: #FFDAB9;
+    --midnight: #2A1A3F;
+    --twilight: #4A2A5F;
+    --stardust: #8B7BA8;
+    
+    --font-poetry: 'Cormorant Garamond', serif;
+    --font-prose: 'Crimson Pro', serif;
+    --font-whisper: 'EB Garamond', serif;
+    
+    --glow-soft: 0 8px 32px rgba(255, 107, 157, 0.15);
+    --glow-medium: 0 12px 48px rgba(255, 107, 157, 0.25);
+    --glow-intense: 0 20px 64px rgba(255, 107, 157, 0.35);
+    
+    --timing-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+    --timing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --timing-dream: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+    font-size: clamp(14px, 1.5vw, 18px);
+}
+
+body {
+    font-family: var(--font-prose);
+    background: linear-gradient(135deg, 
+        var(--rose-whisper) 0%, 
+        var(--peach-soft) 25%,
+        var(--lavender-dream) 50%,
+        var(--rose-gold) 75%,
+        var(--lavender-dusk) 100%);
+    background-size: 400% 400%;
+    animation: dreamShift 20s ease infinite;
+    min-height: 100vh;
+    overflow: hidden;
+    color: var(--midnight);
+}
+
+@keyframes dreamShift {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 50% 50%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 0%; }
+}
+
+/* === PARTICLE CANVAS === */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+}
+
+/* === ROMANTIC ORBS === */
+.orbs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: orbFloat 15s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--rose-deep), transparent);
+    top: -10%;
+    left: -10%;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--lavender-dusk), transparent);
+    bottom: -15%;
+    right: -15%;
+    animation-delay: 5s;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--peach-soft), transparent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 10s;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+    33% { transform: translate(30px, -50px) scale(1.1); opacity: 0.4; }
+    66% { transform: translate(-30px, 30px) scale(0.9); opacity: 0.2; }
+}
+
+/* === CHAPTER SYSTEM === */
+.chapter {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s var(--timing-gentle), visibility 1.2s var(--timing-gentle);
+    z-index: 2;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.chapter.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.chapter.celebration {
+    background: linear-gradient(135deg, #4A2A5F 0%, #6B4C8A 25%, #8B6DB8 50%, #A88FCC 75%, #C0A8D8 100%);
+    background-size: 400% 400%;
+    animation: dreamShift 25s ease infinite;
+}
+
+.scene {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.content {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3vh, 2rem);
+}
+
+/* === TYPOGRAPHY === */
+.whisper {
+    font-family: var(--font-whisper);
+    font-size: clamp(1rem, 2.5vh, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--rose-deep);
+    margin: 0;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: whisperIn 1.5s var(--timing-gentle) 0.3s forwards;
+}
+
+.whisper.glow {
+    text-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+    animation: whisperGlow 1.5s var(--timing-gentle) 0.3s forwards;
+}
+
+@keyframes whisperIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes whisperGlow {
+    from { opacity: 0; transform: translateY(-20px); text-shadow: none; }
+    to { opacity: 1; transform: translateY(0); text-shadow: 0 0 30px rgba(255, 107, 157, 0.6); }
+}
+
+.verse {
+    font-family: var(--font-poetry);
+    font-size: clamp(2rem, 6vh, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--midnight);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.verse .line {
+    display: block;
+    opacity: 0;
+    animation: verseReveal 1.2s var(--timing-dream) var(--delay) forwards;
+}
+
+.verse .line.special {
+    background: linear-gradient(135deg, var(--rose-deep), var(--lavender-dusk));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes verseReveal {
+    from { opacity: 0; transform: translateY(40px) scale(0.9); filter: blur(10px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.promise {
+    font-family: var(--font-whisper);
+    font-size: clamp(0.9rem, 2vh, 1.25rem);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--twilight);
+    max-width: 600px;
+    margin: 0;
+    padding: 0 1rem;
+    border-left: 3px solid var(--rose-deep);
+    opacity: 0;
+    animation: fadeSlide 1s var(--timing-gentle) var(--delay) forwards;
+}
+
+/* === DREAMSCAPE === */
+.dreamscape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 4vw, 2.5rem);
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.dreamscape.single {
+    gap: 0;
+}
+
+.dream-item {
+    opacity: 0;
+    animation: dreamAppear 1.2s var(--timing-dream) var(--delay) forwards;
+}
+
+.dream-item.large .gif-frame {
+    width: clamp(180px, 22vh, 280px);
+}
+
+.dream-item.celebration .gif-frame {
+    width: clamp(160px, 20vh, 240px);
+}
+
+.gif-frame {
+    width: clamp(120px, 18vh, 200px);
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 24px;
+    padding: 0.75rem;
+    box-shadow: var(--glow-soft);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.6s var(--timing-gentle);
+}
+
+.gif-frame:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--glow-intense);
+}
+
+.gif-frame.magical {
+    background: linear-gradient(135deg, rgba(255, 179, 186, 0.3), rgba(224, 187, 228, 0.3));
+    box-shadow: var(--glow-medium);
+}
+
+.gif-frame.radiant {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(192, 168, 216, 0.3));
+    box-shadow: 0 15px 60px rgba(139, 109, 184, 0.4);
+}
+
+.dream-label {
+    margin-top: 0.5rem;
+    font-family: var(--font-poetry);
+    font-size: clamp(0.9rem, 2vh, 1.25rem);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--rose-deep);
+}
+
+.heart-pulse {
+    opacity: 0;
+    animation: dreamAppear 1s var(--timing-dream) var(--delay) forwards;
+}
+
+.heart-symbol {
+    display: inline-block;
+    font-size: clamp(2rem, 5vh, 3.5rem);
+    animation: heartbeat 2s ease-in-out infinite;
+    filter: drop-shadow(0 8px 16px rgba(255, 107, 157, 0.5));
+}
+
+@keyframes dreamAppear {
+    from { opacity: 0; transform: scale(0.8) translateY(30px); filter: blur(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    10%, 30% { transform: scale(1.15); }
+    20% { transform: scale(1); }
+}
+
+/* === CHOICES === */
+.choices {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeSlide 1s var(--timing-gentle) var(--delay) forwards;
+}
+
+.choice {
+    position: relative;
+    font-family: var(--font-prose);
+    font-size: clamp(0.875rem, 2vh, 1.125rem);
+    font-weight: 600;
+    padding: clamp(0.75rem, 1.5vh, 1.125rem) clamp(1.5rem, 3vh, 2.25rem);
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.5s var(--timing-dream);
+    box-shadow: var(--glow-soft);
+    backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+}
+
+.choice-text {
+    position: relative;
+    z-index: 2;
+    display: block;
+}
+
+.choice-ripple {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.8s ease, height 0.8s ease;
+    z-index: 1;
+}
+
+.choice:active .choice-ripple {
+    width: 400px;
+    height: 400px;
+}
+
+.choice-yes {
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose-blush));
+    color: white;
+    border-color: rgba(255, 255, 255, 0.3);
+    min-width: 200px;
+}
+
+.choice-yes:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: var(--glow-intense);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.choice-yes.glowing {
+    animation: choicePulse 2.5s ease-in-out infinite;
+    box-shadow: 0 15px 50px rgba(255, 107, 157, 0.5);
+}
+
+@keyframes choicePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 15px 50px rgba(255, 107, 157, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 20px 60px rgba(255, 107, 157, 0.6); }
+}
+
+.choice-no,
+.choice-maybe {
+    background: linear-gradient(135deg, rgba(139, 123, 168, 0.3), rgba(74, 42, 95, 0.2));
+    color: var(--twilight);
+    backdrop-filter: blur(15px);
+    border-color: rgba(139, 123, 168, 0.3);
+    min-width: 180px;
+}
+
+.choice-no:hover,
+.choice-maybe:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, rgba(139, 123, 168, 0.4), rgba(74, 42, 95, 0.3));
+    border-color: rgba(139, 123, 168, 0.5);
+}
+
+.choice-restart {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(192, 168, 216, 0.3));
+    color: white;
+    backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.4);
+    margin-top: 0;
+    padding: clamp(0.625rem, 1.2vh, 0.875rem) clamp(1.25rem, 2.5vh, 1.75rem);
+    font-size: clamp(0.8125rem, 1.8vh, 1rem);
+}
+
+.choice-restart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 50px rgba(192, 168, 216, 0.5);
+}
+
+/* === ECHO === */
+.echo {
+    min-height: 1.5rem;
+    font-family: var(--font-poetry);
+    font-size: clamp(0.875rem, 2vh, 1.25rem);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--rose-deep);
+    margin: 0;
+    opacity: 0;
+    animation: echoIn 0.6s var(--timing-dream) forwards;
+}
+
+@keyframes echoIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* === CELEBRATION === */
+.revelation {
+    font-family: var(--font-poetry);
+    font-size: clamp(2rem, 6vh, 5rem);
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    margin: 0;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    line-height: 1;
+}
+
+.revelation .word {
+    display: inline-block;
+    opacity: 0;
+    animation: revelationPop 1s var(--timing-dream) var(--delay) forwards;
+}
+
+.revelation .word.grand {
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FF69B4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.5));
+}
+
+@keyframes revelationPop {
+    0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+    70% { transform: scale(1.15) rotate(10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* === LOVE LETTER === */
+.love-letter {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(30px);
+    border-radius: 20px;
+    padding: clamp(1rem, 2.5vh, 2rem);
+    max-width: 650px;
+    max-height: 55vh;
+    overflow-y: auto;
+    margin: 0;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    text-align: left;
+    opacity: 0;
+    animation: letterUnfold 1.5s var(--timing-dream) var(--delay) forwards;
+}
+
+.love-letter::-webkit-scrollbar {
+    width: 6px;
+}
+
+.love-letter::-webkit-scrollbar-track {
+    background: rgba(255, 179, 186, 0.1);
+    border-radius: 10px;
+}
+
+.love-letter::-webkit-scrollbar-thumb {
+    background: var(--rose-deep);
+    border-radius: 10px;
+}
+
+@keyframes letterUnfold {
+    from { opacity: 0; transform: translateY(60px) rotateX(-15deg); }
+    to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+.letter-seal {
+    text-align: center;
+    border-bottom: 2px solid var(--rose-whisper);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.seal-icon {
+    font-size: clamp(1.5rem, 3vh, 2.5rem);
+    display: block;
+    margin-bottom: 0.25rem;
+    animation: sealBounce 2s ease-in-out infinite;
+}
+
+@keyframes sealBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.seal-text {
+    font-family: var(--font-poetry);
+    font-size: clamp(0.9rem, 2vh, 1.3rem);
+    font-weight: 600;
+    color: var(--midnight);
+}
+
+.letter-prose {
+    line-height: 1.5;
+}
+
+.opening {
+    font-family: var(--font-whisper);
+    font-size: clamp(0.875rem, 1.8vh, 1.125rem);
+    color: var(--twilight);
+    margin-bottom: 0.875rem;
+}
+
+.opening em {
+    color: var(--rose-deep);
+    font-style: italic;
+    font-weight: 600;
+}
+
+.body-text {
+    font-size: clamp(0.8125rem, 1.6vh, 0.9375rem);
+    color: var(--twilight);
+    margin-bottom: 0.625rem;
+}
+
+.vows {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+}
+
+.vows li {
+    font-size: clamp(0.75rem, 1.6vh, 0.875rem);
+    color: var(--twilight);
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.4;
+}
+
+.vow-mark {
+    position: absolute;
+    left: 0;
+    color: var(--rose-deep);
+    font-size: 0.875rem;
+}
+
+.reflection {
+    font-family: var(--font-whisper);
+    font-size: clamp(0.75rem, 1.6vh, 0.875rem);
+    font-style: italic;
+    color: var(--stardust);
+    margin-top: 1rem;
+    line-height: 1.5;
+    padding: 0.875rem;
+    background: linear-gradient(135deg, rgba(255, 179, 186, 0.1), rgba(224, 187, 228, 0.1));
+    border-radius: 10px;
+    border-left: 3px solid var(--lavender-dusk);
+}
+
+.letter-close {
+    margin-top: 1.25rem;
+    text-align: right;
+}
+
+.eternally {
+    font-size: clamp(0.75rem, 1.6vh, 0.875rem);
+    color: var(--twilight);
+    margin-bottom: 0.25rem;
+}
+
+.signature-line {
+    font-family: var(--font-poetry);
+    font-size: clamp(1.125rem, 2.5vh, 1.75rem);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--rose-deep);
+    margin-bottom: 0.375rem;
+}
+
+.timestamp {
+    font-size: clamp(0.6875rem, 1.4vh, 0.8125rem);
+    color: var(--stardust);
+}
+
+/* === CELEBRATION CANVAS === */
+#celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* === ANIMATIONS === */
+.fade-in {
+    animation: fadeIn 1s var(--timing-gentle);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.shake {
+    animation: shake 0.4s var(--timing-gentle);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .chapter { padding: 0.75rem; }
+    .choices { flex-direction: column; gap: 0.75rem; }
+    .choice { width: 90%; max-width: 280px; }
+    .dreamscape { gap: 1.5rem; }
+    .revelation { gap: 0.5rem; font-size: clamp(1.75rem, 5vh, 4rem); }
+    .love-letter { max-height: 60vh; }
+}
+
+@media (max-width: 480px) {
+    .chapter { padding: 0.5rem; }
+    .gif-frame { padding: 0.5rem; }
+    .love-letter { padding: 0.875rem; max-height: 62vh; }
+    .reflection { padding: 0.75rem; }
+    .vows li { padding-left: 1rem; }
+}
+
+@media (max-height: 700px) and (min-width: 769px) {
+    .verse { font-size: clamp(1.5rem, 4.5vh, 3rem); }
+    .whisper { font-size: clamp(0.875rem, 2vh, 1.25rem); }
+    .gif-frame { width: clamp(100px, 15vh, 160px); padding: 0.625rem; }
+    .dream-item.large .gif-frame { width: clamp(130px, 18vh, 200px); }
+    .dream-item.celebration .gif-frame { width: clamp(120px, 16vh, 180px); }
+    .dream-label { font-size: clamp(0.8125rem, 1.6vh, 1.125rem); margin-top: 0.375rem; }
+    .love-letter { max-height: 45vh; padding: 0.875rem; }
+    .revelation { font-size: clamp(1.75rem, 5vh, 4rem); }
+    .heart-symbol { font-size: clamp(1.75rem, 4vh, 3rem); }
+    .choice { padding: clamp(0.625rem, 1.2vh, 0.875rem) clamp(1.25rem, 2.5vh, 1.75rem); }
+}
+
+@media (max-height: 600px) {
+    .love-letter { max-height: 40vh; padding: 0.75rem; }
+    .revelation { font-size: clamp(1.5rem, 4.5vh, 3.5rem); }
+    .verse { font-size: clamp(1.25rem, 4vh, 2.5rem); }
+}
+
+/* === UTILITIES === */
+::selection {
+    background: var(--rose-blush);
+    color: white;
+}
+
+img, .tenor-gif-embed {
+    user-select: none;
+    -webkit-user-drag: none;
+}
